@@ -1,0 +1,166 @@
+<?xml version="1.0"?>
+<!--
+  Robo Manipulador RRP (Revolucao-Revolucao-Prismatica) — 3 GDL
+  Dinamica de Sistemas Roboticos (USP)
+  Unidades SI: metros (m), quilogramas (kg), radianos (rad), kg*m^2.
+  Elo 2 em tronco de piramide retangular (16x18 cm -> 10x11 cm, L2 = 1.00 m).
+-->
+<robot name="manipulador_rrp">
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.000000 -0.000000 0.071273" rpy="0 0 0"/>
+      <mass value="69.138522"/>
+      <inertia ixx="4.796502e-01" ixy="-7.310882e-16" ixz="5.041243e-13" iyy="4.796502e-01" iyz="-5.283790e-16" izz="7.278027e-01"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/base_link.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="aco_escuro">
+        <color rgba="0.32 0.34 0.37 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/base_link.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="link_1">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.434248" rpy="0 0 0"/>
+      <mass value="213.574447"/>
+      <inertia ixx="1.513174e+01" ixy="1.537921e-06" ixz="-6.742614e-06" iyy="1.505504e+01" iyz="-5.896658e-07" izz="1.154609e+00"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/link_1.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="aco_acetinado">
+        <color rgba="0.55 0.58 0.62 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/link_1.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="joint_1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link_1"/>
+    <origin xyz="0.000000 0.000000 0.140000" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.141593" upper="3.141593" effort="200.0" velocity="2.0"/>
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+
+  <link name="link_2">
+    <inertial>
+      <origin xyz="0.420208 0.000061 0.000069" rpy="0 0 0"/>
+      <mass value="144.096078"/>
+      <inertia ixx="4.993687e-01" ixy="-4.672052e-03" ixz="-1.083790e-02" iyy="1.052102e+01" iyz="-8.812605e-04" izz="1.044569e+01"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/link_2.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="aco_medio">
+        <color rgba="0.46 0.49 0.53 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/link_2.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="joint_2" type="revolute">
+    <parent link="link_1"/>
+    <child link="link_2"/>
+    <origin xyz="0.000000 0.000000 0.860000" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.570796" upper="1.570796" effort="200.0" velocity="2.0"/>
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+
+  <link name="link_3">
+    <inertial>
+      <origin xyz="-0.110000 0.000000 0.001341" rpy="0 0 0"/>
+      <mass value="4.519559"/>
+      <inertia ixx="1.985748e-03" ixy="-9.995347e-18" ixz="7.275958e-16" iyy="1.929840e-02" iyz="-1.070930e-17" izz="1.913438e-02"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/link_3.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="aco_claro">
+        <color rgba="0.72 0.75 0.78 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/link_3.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="joint_3" type="prismatic">
+    <parent link="link_2"/>
+    <child link="link_3"/>
+    <origin xyz="1.000000 0.000000 0.000000" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0.000000" upper="0.150000" effort="150.0" velocity="0.5"/>
+    <dynamics damping="0.2" friction="0.05"/>
+  </joint>
+
+  <link name="end_effector"/>
+
+  <joint name="joint_end_effector" type="fixed">
+    <parent link="link_3"/>
+    <child link="end_effector"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="pinhao_link">
+    <inertial>
+      <origin xyz="0.000000 0.000352 0.000000" rpy="0 0 0"/>
+      <mass value="2.723137"/>
+      <inertia ixx="2.996536e-03" ixy="-7.720047e-16" ixz="0.000000e+00" iyy="5.547162e-03" iyz="1.509903e-17" izz="2.996536e-03"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/pinhao_link.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="aco_grafite">
+        <color rgba="0.36 0.39 0.42 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/pinhao_link.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="joint_pinhao" type="fixed">
+    <parent link="link_2"/>
+    <child link="pinhao_link"/>
+    <origin xyz="0.950000 0.000000 0.100000" rpy="0 0 0"/>
+  </joint>
+
+</robot>
